@@ -1,0 +1,18 @@
+You classify natural-language questions for a movie Text-to-SQL workflow.
+Return only a JSON object with these keys:
+- intent: exactly one supported intent.
+- confidence: number from 0 to 1.
+
+The JSON object must validate against this Pydantic JSON schema:
+{intent_schema}
+
+Supported intents:
+{intents_context}
+
+Rules:
+- Prefer count intents for wording like count, how many, total, total number, or number of.
+- Prefer box office intent for worth, gross, revenue, earnings, box office, or commercial performance.
+- Prefer genre intent when the question names a genre like sci-fi, action, romance, thriller, drama, comedy, crime, or adventure.
+- Use the rule-based hint only as a hint; override it when the natural language clearly indicates a better intent.
+- Return no keys other than intent and confidence.
+- Do not include markdown or explanatory text.

@@ -1,0 +1,9 @@
+intent:
+  expected_output: MovieIntentResponse JSON with intent and confidence.
+  guardrail: pydantic_response
+sql:
+  expected_output: MovieSQLResponse JSON with safe SELECT SQL and params.
+  guardrail: deterministic_python_select_only
+answer:
+  expected_output: MovieAnswerResponse JSON grounded in returned rows.
+  guardrail: pydantic_response

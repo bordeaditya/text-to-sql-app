@@ -1,0 +1,7 @@
+User question: {question}
+Rule-based intent hint: {rule_hint}
+
+Recent query history JSON:
+{query_history_json}
+
+{schema_context}

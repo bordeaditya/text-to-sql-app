@@ -1,0 +1,71 @@
+tasks:
+  route_action:
+    owner: root
+    tools:
+      - route_action_tool
+    expected_output: A workflow state action of query or feedback.
+    guardrail: deterministic_python
+
+  validate_input:
+    owner: root
+    tools:
+      - validate_input_tool
+    expected_output: Accepted input or a user-facing validation error.
+    guardrail: deterministic_python
+
+  validate_domain:
+    owner: root
+    tools:
+      - validate_domain_tool
+    expected_output: Accepted movie-domain question or a domain rejection.
+    guardrail: deterministic_python
+
+  ingest_feedback:
+    owner: root
+    tools:
+      - ingest_feedback_tool
+    expected_output: Updated feedback preferences and memory state.
+    guardrail: deterministic_python
+
+  intent:
+    owner: intent
+    tools:
+      - classify_intent_tool
+    expected_output: A MovieIntentResponse-compatible intent classification.
+    guardrail: pydantic_response
+
+  retrieve_schema_skills:
+    owner: sql
+    tools:
+      - retrieve_schema_skills_tool
+    expected_output: Relevant schema and skill context for SQL generation.
+    guardrail: deterministic_python
+
+  sql:
+    owner: sql
+    tools:
+      - generate_sql_tool
+      - validate_sql_tool
+    expected_output: A MovieSQLResponse-compatible parameterized SELECT query.
+    guardrail: sql_select_response
+
+  execute_sql:
+    owner: root
+    tools:
+      - execute_sql_tool
+    expected_output: PostgreSQL result rows and column names.
+    guardrail: deterministic_python_select_only
+
+  store_query_memory:
+    owner: root
+    tools:
+      - store_query_memory_tool
+    expected_output: Updated query memory for the active thread.
+    guardrail: deterministic_python
+
+  answer:
+    owner: answer
+    tools:
+      - summarize_answer_tool
+    expected_output: A MovieAnswerResponse-compatible answer grounded in result rows.
+    guardrail: pydantic_response

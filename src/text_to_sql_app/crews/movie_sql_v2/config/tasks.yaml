@@ -1,0 +1,18 @@
+tasks:
+  intent:
+    expected_output: A MovieIntentResponse object.
+    output_pydantic: MovieIntentResponse
+    guardrail: pydantic_response
+    guardrail_max_retries: 2
+
+  sql:
+    expected_output: A MovieSQLResponse object containing safe SELECT SQL and params.
+    output_pydantic: MovieSQLResponse
+    guardrail: sql_select_response
+    guardrail_max_retries: 2
+
+  answer:
+    expected_output: A MovieAnswerResponse object based only on returned rows.
+    output_pydantic: MovieAnswerResponse
+    guardrail: pydantic_response
+    guardrail_max_retries: 2

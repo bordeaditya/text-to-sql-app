@@ -1,0 +1,43 @@
+{
+  "name": "movie_budget",
+  "description": "Understand production budget wording and distinguish budget from box office revenue/gross/worth.",
+  "tables": ["movies"],
+  "columns": ["movies.budget_usd"],
+  "aliases": [
+    "budget",
+    "movie budget",
+    "production budget",
+    "cost",
+    "production cost",
+    "made for",
+    "spent",
+    "expensive",
+    "least expensive",
+    "most expensive",
+    "cheap",
+    "cheapest"
+  ],
+  "rules": [
+    "Use movies.budget_usd for production budget, cost, spent, expensive, cheapest, or made-for wording.",
+    "movies.budget_usd stores raw USD, not millions. A user value like 200 M USD means 200000000.",
+    "Do not use movies.box_office_million_usd for budget questions; box office is revenue/gross/worth and budget is production cost.",
+    "When the user asks to show budget or cost, include movies.budget_usd in SELECT.",
+    "For top expensive movies, ORDER BY movies.budget_usd DESC. For cheapest movies, ORDER BY movies.budget_usd ASC and filter out NULL budgets."
+  ],
+  "examples": [
+    {
+      "user": "movies with budget over 200 M USD",
+      "sql_fragment": "WHERE movies.budget_usd > %s",
+      "params": [200000000]
+    },
+    {
+      "user": "top 5 most expensive movies",
+      "sql_fragment": "WHERE movies.budget_usd IS NOT NULL ORDER BY movies.budget_usd DESC LIMIT %s",
+      "params": [5]
+    },
+    {
+      "user": "show movie budget and box office",
+      "sql_fragment": "SELECT movies.title, movies.budget_usd, movies.box_office_million_usd"
+    }
+  ]
+}

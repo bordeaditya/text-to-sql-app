@@ -1,0 +1,51 @@
+{
+  "name": "movie_identity",
+  "description": "Understand core movie identity fields such as title, genre, release year, director, and studio.",
+  "tables": ["movies", "studios", "movie_studios"],
+  "columns": [
+    "movies.title",
+    "movies.genre",
+    "movies.release_year",
+    "movies.director",
+    "studios.name",
+    "studios.hq_country",
+    "movie_studios.production_role"
+  ],
+  "aliases": [
+    "title",
+    "movie title",
+    "movie name",
+    "film",
+    "film name",
+    "genre",
+    "category",
+    "type",
+    "release",
+    "released",
+    "release year",
+    "year",
+    "director",
+    "directed",
+    "directed by",
+    "studio",
+    "studios",
+    "production company"
+  ],
+  "rules": [
+    "Use movies.title for movie title, movie name, film, or film name wording.",
+    "Use movies.genre for genre, category, or type wording.",
+    "Use movies.release_year for release year or released wording.",
+    "Use movies.director for director or directed by wording.",
+    "Use movie_studios to join movies and studios."
+  ],
+  "examples": [
+    {
+      "user": "movies directed by Christopher Nolan",
+      "sql_fragment": "movies.director = %s"
+    },
+    {
+      "user": "movies from Warner Bros. studio",
+      "sql_fragment": "JOIN movie_studios ON movies.id = movie_studios.movie_id JOIN studios ON studios.id = movie_studios.studio_id"
+    }
+  ]
+}

@@ -1,0 +1,24 @@
+{
+  "name": "movie_rating",
+  "description": "Understand rating and score wording for movies.",
+  "tables": ["movies"],
+  "columns": ["movies.rating"],
+  "aliases": ["rating", "score", "rated", "stars"],
+  "rules": [
+    "Use movies.rating for movie rating, score, rated, or stars wording.",
+    "Do not interpret generic numeric wording as a rating unless the user mentions rating, score, rated, or stars.",
+    "Rating values are numeric, for example 8, 8.5, or 9.2."
+  ],
+  "examples": [
+    {
+      "user": "movies rating between 7 and 9",
+      "sql_fragment": "movies.rating >= %s AND movies.rating <= %s",
+      "params": [7, 9]
+    },
+    {
+      "user": "movies rated above 8",
+      "sql_fragment": "movies.rating > %s",
+      "params": [8]
+    }
+  ]
+}

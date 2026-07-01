@@ -1,0 +1,38 @@
+{
+  "name": "movie_people",
+  "description": "Understand actor, cast, role, and movie-person relationship wording.",
+  "tables": ["actors", "movie_cast", "movies"],
+  "columns": ["actors.name", "actors.birth_year", "movie_cast.role", "movie_cast.movie_id", "movie_cast.actor_id"],
+  "aliases": [
+    "actor",
+    "actors",
+    "actor name",
+    "cast",
+    "starring",
+    "acted",
+    "acted in",
+    "role",
+    "character",
+    "played",
+    "birth",
+    "born",
+    "birth year"
+  ],
+  "rules": [
+    "Use movie_cast to join movies and actors.",
+    "Join movies.id to movie_cast.movie_id.",
+    "Join actors.id to movie_cast.actor_id.",
+    "Use actors.name for actor names.",
+    "Use movie_cast.role for the role or character played."
+  ],
+  "examples": [
+    {
+      "user": "actors and movie names",
+      "sql_fragment": "FROM movies JOIN movie_cast ON movies.id = movie_cast.movie_id JOIN actors ON actors.id = movie_cast.actor_id"
+    },
+    {
+      "user": "show cast of Inception",
+      "sql_fragment": "WHERE movies.title = %s"
+    }
+  ]
+}

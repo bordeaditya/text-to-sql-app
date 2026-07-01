@@ -1,0 +1,75 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1180" height="720" viewBox="0 0 1180 720" role="img" aria-labelledby="title desc">
+  <title id="title">CrewAI Flow Movie Text-to-SQL Workflow</title>
+  <desc id="desc">CrewAI Flow workflow diagram showing validation, intent, skills, SQL generation, database execution, answer generation, memory, and feedback.</desc>
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse">
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="#475569"/>
+    </marker>
+    <marker id="soft-arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="#94a3b8"/>
+    </marker>
+    <style>
+      .bg { fill: #f8fafc; }
+      .title { font: 800 30px ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; fill: #0f172a; }
+      .subtitle { font: 500 15px ui-sans-serif, system-ui, sans-serif; fill: #475569; }
+      .node { stroke-width: 2.5; }
+      .label { font: 800 15px ui-sans-serif, system-ui, sans-serif; text-anchor: middle; fill: #0f172a; }
+      .small { font: 600 12px ui-sans-serif, system-ui, sans-serif; text-anchor: middle; fill: #475569; }
+      .main-edge { fill: none; stroke: #475569; stroke-width: 2.2; marker-end: url(#arrow); }
+      .soft-edge { fill: none; stroke: #94a3b8; stroke-width: 1.6; stroke-dasharray: 7 7; marker-end: url(#soft-arrow); }
+      .edge-label { font: 700 12px ui-sans-serif, system-ui, sans-serif; fill: #64748b; }
+    </style>
+  </defs>
+  <rect class="bg" width="1180" height="720" rx="28"/>
+  <text x="590" y="48" class="title" text-anchor="middle">CrewAI Flow Movie Text-to-SQL Workflow</text>
+  <text x="590" y="75" class="subtitle" text-anchor="middle">CrewAI Flow orchestration with agent tasks, SQL guardrails, skill retrieval, memory, feedback, and result summarization</text>
+
+  <g transform="translate(0,10)">
+    <circle class="node" cx="145" cy="150" r="58" fill="#ecfeff" stroke="#0891b2"/>
+    <text class="label" x="145" y="145">User</text><text class="small" x="145" y="166">question</text>
+
+    <circle class="node" cx="345" cy="150" r="64" fill="#f8fafc" stroke="#64748b"/>
+    <text class="label" x="345" y="140">Validate</text><text class="small" x="345" y="162">input + domain</text>
+
+    <circle class="node" cx="565" cy="150" r="68" fill="#eef2ff" stroke="#6366f1"/>
+    <text class="label" x="565" y="140">Intent Agent</text><text class="small" x="565" y="162">CrewAI role</text>
+
+    <circle class="node" cx="795" cy="150" r="64" fill="#fff7ed" stroke="#f97316"/>
+    <text class="label" x="795" y="140">Skill</text><text class="small" x="795" y="162">retrieval</text>
+
+    <circle class="node" cx="1015" cy="150" r="68" fill="#dcfce7" stroke="#16a34a"/>
+    <text class="label" x="1015" y="140">SQL Agent</text><text class="small" x="1015" y="162">SELECT only</text>
+
+    <circle class="node" cx="1015" cy="370" r="68" fill="#dbeafe" stroke="#2563eb"/>
+    <text class="label" x="1015" y="360">PostgreSQL</text><text class="small" x="1015" y="382">execute rows</text>
+
+    <circle class="node" cx="795" cy="370" r="68" fill="#fae8ff" stroke="#c026d3"/>
+    <text class="label" x="795" y="360">Answer Agent</text><text class="small" x="795" y="382">summarize</text>
+
+    <circle class="node" cx="565" cy="370" r="62" fill="#fef3c7" stroke="#d97706"/>
+    <text class="label" x="565" y="360">Memory</text><text class="small" x="565" y="382">thread state</text>
+
+    <circle class="node" cx="345" cy="370" r="62" fill="#fef2f2" stroke="#ef4444"/>
+    <text class="label" x="345" y="360">Clarify</text><text class="small" x="345" y="382">if needed</text>
+
+    <circle class="node" cx="145" cy="370" r="58" fill="#ecfeff" stroke="#0891b2"/>
+    <text class="label" x="145" y="365">Final</text><text class="small" x="145" y="386">answer</text>
+
+    <path class="main-edge" d="M 203 150 C 230 150 251 150 279 150"/>
+    <path class="main-edge" d="M 409 150 C 435 150 465 150 497 150"/>
+    <path class="main-edge" d="M 633 150 C 672 150 704 150 731 150"/>
+    <path class="main-edge" d="M 859 150 C 895 150 922 150 947 150"/>
+    <path class="main-edge" d="M 1015 218 C 1015 248 1015 271 1015 302"/>
+    <path class="main-edge" d="M 947 370 C 918 370 891 370 863 370"/>
+    <path class="main-edge" d="M 727 370 C 695 370 668 370 627 370"/>
+    <path class="main-edge" d="M 503 370 C 473 370 438 370 407 370"/>
+    <path class="main-edge" d="M 283 370 C 254 370 230 370 203 370"/>
+
+    <path class="soft-edge" d="M 360 213 C 395 275 431 310 510 345"/>
+    <text class="edge-label" x="418" y="292">out of scope</text>
+    <path class="soft-edge" d="M 780 305 C 710 248 622 228 573 217"/>
+    <text class="edge-label" x="655" y="256">feedback loop</text>
+    <path class="soft-edge" d="M 735 407 C 650 465 510 466 390 408"/>
+    <text class="edge-label" x="555" y="470">clarification</text>
+  </g>
+</svg>

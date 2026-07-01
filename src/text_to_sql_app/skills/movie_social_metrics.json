@@ -1,0 +1,50 @@
+{
+  "name": "movie_social_metrics",
+  "description": "Understand Facebook-like/social popularity metrics for movies, actors, casts, directors, and lead actors.",
+  "tables": ["movies", "actors"],
+  "columns": [
+    "movies.lead_actor_fb_likes",
+    "movies.cast_fb_likes",
+    "movies.director_fb_likes",
+    "movies.movie_fb_likes",
+    "actors.fb_likes"
+  ],
+  "aliases": [
+    "facebook likes",
+    "fb likes",
+    "likes",
+    "social likes",
+    "movie likes",
+    "actor likes",
+    "lead actor likes",
+    "cast likes",
+    "director likes",
+    "movie facebook",
+    "actor facebook",
+    "popular on facebook",
+    "social popularity"
+  ],
+  "rules": [
+    "Use movies.movie_fb_likes for movie-level Facebook likes.",
+    "Use movies.lead_actor_fb_likes for lead actor likes stored on the movie source row.",
+    "Use movies.cast_fb_likes for aggregate cast likes stored on the movie source row.",
+    "Use movies.director_fb_likes for director Facebook likes stored on the movie source row.",
+    "Use actors.fb_likes for actor master-table Facebook likes when the question is about actors directly.",
+    "Do not confuse Facebook likes with IMDb rating or review count. Likes are social popularity signals, not quality scores."
+  ],
+  "examples": [
+    {
+      "user": "movies with most facebook likes",
+      "sql_fragment": "WHERE movies.movie_fb_likes IS NOT NULL ORDER BY movies.movie_fb_likes DESC"
+    },
+    {
+      "user": "actors with highest fb likes",
+      "sql_fragment": "SELECT actors.name, actors.fb_likes FROM actors WHERE actors.fb_likes IS NOT NULL ORDER BY actors.fb_likes DESC"
+    },
+    {
+      "user": "movies where director likes are above 10000",
+      "sql_fragment": "WHERE movies.director_fb_likes > %s",
+      "params": [10000]
+    }
+  ]
+}

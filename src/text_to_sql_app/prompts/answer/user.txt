@@ -1,0 +1,13 @@
+User question: {question}
+Detected intent: {intent}
+SQL source: {sql_source}
+Recent query history JSON:
+{query_history_json}
+
+Executed SQL:
+{sql}
+
+Returned columns: {columns_json}
+Total returned rows: {row_count}
+Rows sample JSON:
+{rows_json}

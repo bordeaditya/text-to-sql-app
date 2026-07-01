@@ -1,0 +1,69 @@
+{
+  "name": "movie_release_details",
+  "description": "Understand movie release metadata such as release date, release year, color/B&W, language, country, and content rating/certification.",
+  "tables": ["movies"],
+  "columns": [
+    "movies.release_date",
+    "movies.release_year",
+    "movies.color_bw",
+    "movies.language",
+    "movies.country",
+    "movies.content_rating"
+  ],
+  "aliases": [
+    "release date",
+    "released date",
+    "release year",
+    "released year",
+    "released on",
+    "released in",
+    "year",
+    "color",
+    "colour",
+    "black and white",
+    "black-and-white",
+    "b&w",
+    "language",
+    "spoken language",
+    "english",
+    "foreign language",
+    "country",
+    "origin country",
+    "made in",
+    "from country",
+    "content rating",
+    "certificate",
+    "certification",
+    "rated pg-13",
+    "pg-13",
+    "rated r",
+    "r-rated",
+    "mpaa rating"
+  ],
+  "rules": [
+    "Use movies.release_date for exact calendar release dates or date-level ordering.",
+    "Use movies.release_year for year-only filters, year ranges, or grouped counts by year.",
+    "Use movies.color_bw for Color versus Black and White questions.",
+    "Use movies.language for spoken language questions such as English, French, Spanish, German, Hindi, or Korean movies.",
+    "Use movies.country for movie country/origin questions, not studios.hq_country unless the user specifically asks about studio headquarters.",
+    "Use movies.content_rating for content certificate wording such as PG-13, R, Approved, Unrated, or Not Rated.",
+    "When filtering text fields from the workbook, prefer case-insensitive comparisons using lower(column) = %s and lowercase params."
+  ],
+  "examples": [
+    {
+      "user": "English movies from USA released after 2010",
+      "sql_fragment": "WHERE lower(movies.language) = %s AND lower(movies.country) = %s AND movies.release_year > %s",
+      "params": ["english", "usa", 2010]
+    },
+    {
+      "user": "black and white movies rated PG-13",
+      "sql_fragment": "WHERE lower(movies.color_bw) = %s AND lower(movies.content_rating) = %s",
+      "params": ["black and white", "pg-13"]
+    },
+    {
+      "user": "movies released on 2009-12-18",
+      "sql_fragment": "WHERE movies.release_date = %s",
+      "params": ["2009-12-18"]
+    }
+  ]
+}

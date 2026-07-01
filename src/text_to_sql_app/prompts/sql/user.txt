@@ -1,0 +1,10 @@
+User question: {question}
+Existing router intent hint: {intent}
+Preferred default result limit: {preferred_limit}
+
+Recent query history JSON:
+{query_history_json}
+
+{schema_context}
+
+{skills_context}

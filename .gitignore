@@ -1,0 +1,16 @@
+.venv/
+.idea/
+.pytest_cache/
+__pycache__/
+*.py[cod]
+*.egg-info/
+.DS_Store
+.ev.py
+
+postgre_sql_env.sh
+.env
+*.pem
+global-bundle.pem
+push_image_to_ecr.sh
+pull_image.sh
+push_data_to_rds.sh

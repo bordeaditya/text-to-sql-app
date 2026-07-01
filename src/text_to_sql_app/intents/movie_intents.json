@@ -1,0 +1,207 @@
+[
+  {
+    "name": "top_rated",
+    "description": "Top or highest rated movies.",
+    "examples": [
+      "Show top rated movies",
+      "highest rated movies"
+    ]
+  },
+  {
+    "name": "count_movies",
+    "description": "Count or total number of movies.",
+    "examples": [
+      "Count all movies",
+      "How many movies are in the system?"
+    ]
+  },
+  {
+    "name": "count_actors",
+    "description": "Count or total number of actors.",
+    "examples": [
+      "Count actors",
+      "Total number of movie actors"
+    ]
+  },
+  {
+    "name": "count_studios",
+    "description": "Count or total number of studios.",
+    "examples": [
+      "Count studios",
+      "How many studios are in the system?"
+    ]
+  },
+  {
+    "name": "actors_by_birth_year",
+    "description": "Actors filtered by birth year.",
+    "examples": [
+      "Actors born after 1970"
+    ]
+  },
+  {
+    "name": "actors_by_birth_year_and_movie_filters",
+    "description": "Actors filtered by birth year and movie filters such as box office worth.",
+    "examples": [
+      "Actors born after 1970 who acted in movies worth 1 billion"
+    ]
+  },
+  {
+    "name": "list_studios",
+    "description": "List studios, optionally by headquarters country.",
+    "examples": [
+      "Studios in USA"
+    ]
+  },
+  {
+    "name": "movies_actors_and_studios",
+    "description": "Movies joined with actors and studios.",
+    "examples": [
+      "Show all movies actors and studios"
+    ]
+  },
+  {
+    "name": "movies_and_actors_by_rating",
+    "description": "Movies joined with actors, optionally filtered by rating or box office.",
+    "examples": [
+      "All movies and actors where rating is between 7 and 9"
+    ]
+  },
+  {
+    "name": "movies_by_box_office",
+    "description": "Movies ranked or filtered by box office, worth, gross, revenue, or earnings.",
+    "examples": [
+      "Top movies by box office worth",
+      "Movies with revenue over 700 M"
+    ]
+  },
+  {
+    "name": "movies_by_rating",
+    "description": "Movies filtered or ranked by rating.",
+    "examples": [
+      "Movies where rating is at least 8.5"
+    ]
+  },
+  {
+    "name": "movies_by_actor_and_director",
+    "description": "Movies matching both actor and director constraints.",
+    "examples": [
+      "Movies starring Tom Cruise directed by Joseph Kosinski"
+    ]
+  },
+  {
+    "name": "cast_for_movie",
+    "description": "Cast for a specific movie or broad movie cast listing.",
+    "examples": [
+      "Show cast of Inception",
+      "Who acted in Parasite?"
+    ]
+  },
+  {
+    "name": "movies_by_studio",
+    "description": "Movies by production studio.",
+    "examples": [
+      "Movies from Warner Bros. studio"
+    ]
+  },
+  {
+    "name": "movies_by_year",
+    "description": "Movies filtered by release year or year range.",
+    "examples": [
+      "Movies after 2015",
+      "Movies between 2010 and 2020"
+    ]
+  },
+  {
+    "name": "movies_by_genre",
+    "description": "Movies filtered by genre.",
+    "examples": [
+      "Show sci-fi movies",
+      "Top romance movies"
+    ]
+  },
+  {
+    "name": "movies_by_director",
+    "description": "Movies by director.",
+    "examples": [
+      "Movies directed by Christopher Nolan"
+    ]
+  },
+  {
+    "name": "movies_by_actor",
+    "description": "Movies by actor.",
+    "examples": [
+      "Movies starring Tom Cruise"
+    ]
+  },
+  {
+    "name": "movies_by_language",
+    "description": "Movies filtered, counted, or grouped by spoken language.",
+    "examples": [
+      "English movies",
+      "How many French language movies are present?"
+    ]
+  },
+  {
+    "name": "movies_by_country",
+    "description": "Movies filtered, counted, or grouped by movie country/origin.",
+    "examples": [
+      "Movies from USA",
+      "Top rated Korean movies"
+    ]
+  },
+  {
+    "name": "movies_by_content_rating",
+    "description": "Movies filtered by content certificate such as PG-13, R, Approved, Unrated, or Not Rated.",
+    "examples": [
+      "PG-13 movies",
+      "R-rated movies above 8"
+    ]
+  },
+  {
+    "name": "movies_by_budget",
+    "description": "Movies ranked or filtered by production budget or cost.",
+    "examples": [
+      "Top 5 most expensive movies",
+      "Movies with budget over 200 M USD"
+    ]
+  },
+  {
+    "name": "movies_by_duration",
+    "description": "Movies ranked or filtered by runtime/duration in minutes.",
+    "examples": [
+      "Longest movies",
+      "Movies shorter than 90 minutes"
+    ]
+  },
+  {
+    "name": "movies_by_reviews",
+    "description": "Movies ranked or filtered by total review count.",
+    "examples": [
+      "Most reviewed movies",
+      "Movies with more than 500 reviews"
+    ]
+  },
+  {
+    "name": "movies_by_social_metrics",
+    "description": "Movies or actors ranked or filtered by Facebook-like/social popularity metrics.",
+    "examples": [
+      "Movies with most Facebook likes",
+      "Actors with highest FB likes"
+    ]
+  },
+  {
+    "name": "movies_by_color",
+    "description": "Movies filtered by Color or Black and White source value.",
+    "examples": [
+      "Black and white movies",
+      "Color movies before 1960"
+    ]
+  },
+  {
+    "name": "search_title",
+    "description": "Fallback title search when no more specific intent fits.",
+    "examples": [
+      "Search for Inception"
+    ]
+  }
+]

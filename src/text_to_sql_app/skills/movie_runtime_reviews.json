@@ -1,0 +1,46 @@
+{
+  "name": "movie_runtime_reviews",
+  "description": "Understand movie duration/runtime and review-count questions from the IMDb workbook.",
+  "tables": ["movies"],
+  "columns": ["movies.duration_min", "movies.total_reviews"],
+  "aliases": [
+    "duration",
+    "duration minutes",
+    "runtime",
+    "run time",
+    "length",
+    "longest",
+    "shortest",
+    "minutes",
+    "review",
+    "reviews",
+    "review count",
+    "total reviews",
+    "most reviewed",
+    "least reviewed"
+  ],
+  "rules": [
+    "Use movies.duration_min for duration, runtime, length, minutes, longest, or shortest movie wording.",
+    "Use movies.total_reviews for review count, total reviews, most reviewed, or least reviewed wording.",
+    "For longest movies, ORDER BY movies.duration_min DESC. For shortest movies, ORDER BY movies.duration_min ASC and filter out NULL durations.",
+    "For most reviewed movies, ORDER BY movies.total_reviews DESC. For least reviewed movies, ORDER BY movies.total_reviews ASC and filter out NULL reviews.",
+    "When filtering duration, values are minutes. When filtering reviews, values are integer review counts."
+  ],
+  "examples": [
+    {
+      "user": "longest movies over 180 minutes",
+      "sql_fragment": "WHERE movies.duration_min > %s ORDER BY movies.duration_min DESC",
+      "params": [180]
+    },
+    {
+      "user": "top 10 most reviewed movies",
+      "sql_fragment": "WHERE movies.total_reviews IS NOT NULL ORDER BY movies.total_reviews DESC LIMIT %s",
+      "params": [10]
+    },
+    {
+      "user": "movies shorter than 90 minutes with rating above 7",
+      "sql_fragment": "WHERE movies.duration_min < %s AND movies.rating > %s",
+      "params": [90, 7]
+    }
+  ]
+}

@@ -1,0 +1,46 @@
+{
+  "name": "movie_box_office",
+  "description": "Understand movie commercial performance and money-related wording.",
+  "tables": ["movies"],
+  "columns": ["movies.box_office_million_usd"],
+  "aliases": [
+    "box office",
+    "box-office",
+    "boxoffice",
+    "worth",
+    "movie worth",
+    "value",
+    "movie value",
+    "gross",
+    "grossed",
+    "gross revenue",
+    "revenue",
+    "earnings",
+    "collection",
+    "collections",
+    "commercial value"
+  ],
+  "rules": [
+    "Use movies.box_office_million_usd for movie worth, value, gross, revenue, earnings, collections, or box office wording.",
+    "The column stores values in millions of USD.",
+    "Values written as 600 M, 600 million, or 600 M USD mean 600 million USD.",
+    "Plain wording such as 'worth 600 M' should mean at least 600 million USD unless the user says exactly or equal to.",
+    "When the user asks to show worth, revenue, gross, earnings, or box office, include movies.box_office_million_usd in SELECT."
+  ],
+  "examples": [
+    {
+      "user": "movies worth 600 M",
+      "sql_fragment": "movies.box_office_million_usd >= %s",
+      "params": [600]
+    },
+    {
+      "user": "movies revenue over 700 M",
+      "sql_fragment": "movies.box_office_million_usd > %s",
+      "params": [700]
+    },
+    {
+      "user": "show movie gross and actors",
+      "sql_fragment": "SELECT movies.title, movies.box_office_million_usd, actors.name"
+    }
+  ]
+}

@@ -1,0 +1,34 @@
+[project]
+name = "text-to-sql-app"
+version = "0.1.0"
+requires-python = ">=3.11,<3.14"
+dependencies = [
+    "anthropic>=0.100.0",
+    "crewai>=0.175.0",
+    "google-adk>=1.0.0",
+    "notebook>=7.5.5",
+    "openai>=2.36.0",
+    "psycopg[binary]>=3.2.9",
+    "pydantic>=2.12.5",
+    "pyyaml>=6.0.3",
+    "pytest>=8.4.2",
+    "python-dotenv>=1.2.1",
+    "streamlit>=1.45.1",
+    "crewai-tools>=1.14.4",
+]
+
+[project.scripts]
+movie-sql = "text_to_sql_app.cli:main"
+
+[build-system]
+requires = ["setuptools>=80"]
+build-backend = "setuptools.build_meta"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.setuptools.package-data]
+text_to_sql_app = ["skills/*.json", "intents/*.json", "prompts/*/*.txt", "crews/*/config/*.yaml"]
+
+[tool.pytest.ini_options]
+pythonpath = ["src"]
